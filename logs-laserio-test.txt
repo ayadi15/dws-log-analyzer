@@ -1,0 +1,92 @@
+2026-01-06 12:08:24.358 [main] INFO  com.startup.MainStartLaserIO - Application boot...
+┃ 
+┃   L A S E R  ┃ I O
+┃              ╰────▷ by DWS Engraving
+┃
+┃   Version : 1.0.0-SNAPSHOT
+┃
+2026-01-06 12:08:24.359 [main] INFO  com.startup.MainStartLaserIO - Loading environment Docker SAFE using Mock...
+2026-01-06 12:08:24.360 [main] INFO  com.startup.MainStartLaserIO - Machine type : com.machine.impl.mock.MachineControllerAndPLCMock
+2026-01-06 12:08:24.360 [main] INFO  com.startup.MainStartLaserIO - Controller type : com.controller.impl.mock.ControllerMock
+2026-01-06 12:08:24.360 [main] INFO  com.startup.MainStartLaserIO - PLC type : com.plc.impl.mock.PLCMock
+2026-01-06 12:08:24.382 [machine-thread] DEBUG com.communication.AMQPClient - [AMQP] Initialize AMQP client
+2026-01-06 12:08:24.383 [machine-thread] DEBUG com.communication.AMQPConnection - [AMQP] Initializing AMQP...
+2026-01-06 12:08:24.405 [machine-thread] DEBUG com.rabbitmq.client.impl.ConsumerWorkService - Creating executor service with 16 thread(s) for consumer work service
+2026-01-06 12:08:24.451 [machine-thread] DEBUG com.communication.AMQPConnection - [AMQP] Initialized for exchange nest
+2026-01-06 12:08:24.451 [machine-thread] DEBUG com.communication.AMQPConnection - [AMQP] Initializing AMQP...
+2026-01-06 12:08:24.452 [machine-thread] DEBUG com.rabbitmq.client.impl.ConsumerWorkService - Creating executor service with 16 thread(s) for consumer work service
+2026-01-06 12:08:24.458 [machine-thread] DEBUG com.communication.AMQPConnection - [AMQP] Initialized for exchange vtal
+2026-01-06 12:08:24.458 [machine-thread] DEBUG com.communication.AMQPClient - [AMQP] Start consumer...
+2026-01-06 12:08:24.460 [machine-thread] DEBUG com.fsm.AbstractFSMContext - [Machine] Entering state MachineStartingState
+2026-01-06 12:08:24.469 [pool-3-thread-1] ERROR com.communication.AMQPConnection - [AMQP] Can't publish laser-status : {"status":"not_connected"}
+2026-01-06 12:08:24.472 [machine-thread] INFO  com.machine.state.AbstractMachineState - [Machine] Machine configuration loaded successfully.
+2026-01-06 12:08:24.472 [machine-thread] DEBUG com.fsm.AbstractFSMContext - [Machine] Exiting state MachineStartingState
+2026-01-06 12:08:24.473 [machine-thread] DEBUG com.fsm.AbstractFSMContext - [Machine] Entering state MachineIdleState
+2026-01-06 12:08:24.473 [pool-3-thread-1] DEBUG com.communication.AMQPConnection - [AMQP] Publish vtal-version : {"vtal_version":"1.0.0-SNAPSHOT"}
+2026-01-06 12:08:24.474 [machine-thread] INFO  com.machine.AbstractMachine - [Machine] Starting PLC...
+2026-01-06 12:08:24.477 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Entering state PLCStartingState
+2026-01-06 12:08:24.576 [plc-thread] INFO  com.plc.state.AbstractPLCState - [PLC] PLC configuration loaded successfully.
+2026-01-06 12:08:24.577 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Exiting state PLCStartingState
+2026-01-06 12:08:24.577 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Entering state PLCDisconnectedState
+2026-01-06 12:08:24.577 [plc-thread] INFO  com.fsm.AbstractFSMContext - [PLC] PLC fire event DISCONNECTED
+2026-01-06 12:08:24.577 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Fire event plcState : DISCONNECTED > DISCONNECTED
+2026-01-06 12:08:24.578 [plc-thread] INFO  com.plc.state.AbstractPLCState - [PLC] PLC Connection success
+2026-01-06 12:08:24.578 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Exiting state PLCDisconnectedState
+2026-01-06 12:08:24.578 [pool-10-thread-1] WARN  com.machine.state.AbstractMachineState - [Machine] PLC is still disconnected.
+2026-01-06 12:08:24.578 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Entering state PLCConnectedState
+2026-01-06 12:08:24.578 [plc-thread] INFO  com.fsm.AbstractFSMContext - [PLC] PLC fire event CONNECTED
+2026-01-06 12:08:24.579 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Fire event plcState : DISCONNECTED > CONNECTED
+2026-01-06 12:08:24.579 [pool-10-thread-1] INFO  com.machine.state.AbstractMachineState - [Machine] PLC is ready.
+2026-01-06 12:08:24.579 [pool-10-thread-1] INFO  com.machine.AbstractMachine - [Machine] Starting controller...
+2026-01-06 12:08:24.579 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Exiting state PLCConnectedState
+2026-01-06 12:08:24.579 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Entering state PLCReadyState
+2026-01-06 12:08:24.579 [plc-thread] INFO  com.fsm.AbstractFSMContext - [PLC] PLC fire event READY
+2026-01-06 12:08:24.579 [plc-thread] DEBUG com.fsm.AbstractFSMContext - [PLC] Fire event plcState : CONNECTED > READY
+2026-01-06 12:08:24.580 [pool-10-thread-1] WARN  com.machine.state.AbstractMachineState - [Machine] Ignored event in state [MachineIdleState] : plcIsReady
+2026-01-06 12:08:24.580 [controller-thread] DEBUG com.fsm.AbstractFSMContext - [Controller] Entering state ControllerStartingState
+2026-01-06 12:08:24.589 [controller-thread] INFO  com.controller.state.AbstractControllerState - [Controller] Controller configuration loaded successfully.
+2026-01-06 12:08:24.590 [controller-thread] DEBUG com.fsm.AbstractFSMContext - [Controller] Exiting state ControllerStartingState
+2026-01-06 12:08:24.590 [controller-thread] DEBUG com.fsm.AbstractFSMContext - [Controller] Entering state ControllerDisconnectedState
+2026-01-06 12:08:24.590 [controller-thread] DEBUG com.fsm.AbstractFSMContext - [Controller] Fire event controllerState : DISCONNECTED > DISCONNECTED
+2026-01-06 12:08:24.590 [controller-thread] INFO  com.controller.state.AbstractControllerState - [Controller] Connecting controller...
+2026-01-06 12:08:24.590 [controller-thread] INFO  com.fsm.AbstractFSMContext - [Controller] Mock controller connected
+2026-01-06 12:08:24.590 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Machine] Exiting state MachineIdleState
+2026-01-06 12:08:24.591 [controller-thread] INFO  com.controller.state.AbstractControllerState - [Controller] Controller connection success
+2026-01-06 12:08:24.591 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Machine] Entering state MachineIdleState
+2026-01-06 12:08:24.591 [controller-thread] DEBUG com.fsm.AbstractFSMContext - [Controller] Exiting state ControllerDisconnectedState
+2026-01-06 12:08:24.591 [controller-thread] DEBUG com.fsm.AbstractFSMContext - [Controller] Entering state ControllerConnectedState
+2026-01-06 12:08:24.591 [pool-3-thread-1] DEBUG com.communication.AMQPConnection - [AMQP] Publish laser-status : {"status":"not_connected"}
+2026-01-06 12:08:24.591 [controller-thread] DEBUG com.fsm.AbstractFSMContext - [Controller] Fire event controllerState : DISCONNECTED > CONNECTED
+2026-01-06 12:08:24.591 [controller-thread] INFO  com.fsm.AbstractFSMContext - [Controller] Mock controller synchronized
+2026-01-06 12:08:24.591 [pool-3-thread-1] DEBUG com.communication.AMQPConnection - [AMQP] Publish laser-status : {"status":"scanner_not_ready"}
+2026-01-06 12:08:24.595 [pool-10-thread-1] INFO  com.controller.state.AbstractControllerState - [Controller] Calibration received
+2026-01-06 12:08:24.595 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Controller] Exiting state ControllerConnectedState
+2026-01-06 12:08:24.595 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Controller] Entering state ControllerInitializingState
+2026-01-06 12:08:24.595 [pool-10-thread-1] INFO  com.fsm.AbstractFSMContext - [Controller] Mock controller initialized
+2026-01-06 12:08:24.595 [pool-10-thread-1] INFO  com.controller.state.AbstractControllerState - [Controller] Controller initialized
+2026-01-06 12:08:24.595 [pool-10-thread-1] INFO  com.fsm.AbstractFSMContext - [Controller] Mock controller synchronized
+2026-01-06 12:08:24.595 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Controller] Exiting state ControllerInitializingState
+2026-01-06 12:08:24.596 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Controller] Entering state ControllerReadyState
+2026-01-06 12:08:24.596 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Controller] Fire event controllerState : CONNECTED > READY
+2026-01-06 12:08:24.596 [pool-10-thread-1] INFO  com.machine.AbstractMachine - [Machine] Environment calibration applied = {"xOffset":0.0,"yOffset":0.0,"rotationCorrection":0.0}
+2026-01-06 12:08:24.597 [pool-10-thread-1] INFO  com.machine.state.AbstractMachineState - [Machine] Controller is ready.
+2026-01-06 12:08:24.597 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Machine] Exiting state MachineIdleState
+2026-01-06 12:08:24.597 [pool-10-thread-1] DEBUG com.fsm.AbstractFSMContext - [Machine] Entering state MachineReadyToUploadState
+2026-01-06 12:08:24.597 [pool-3-thread-1] DEBUG com.communication.AMQPConnection - [AMQP] Publish laser-status : {"status":"ready"}
+2026-01-06 12:08:27.581 [pool-11-thread-1] WARN  com.plc.state.AbstractPLCState - [PLC] Ignored event in state [PLCReadyState] : buttonStatusChangedToPressed
+2026-01-06 12:08:27.582 [pool-11-thread-1] INFO  com.fsm.AbstractFSMContext - [PLC] PLC fire event COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.582 [pool-11-thread-1] DEBUG com.fsm.AbstractFSMContext - [PLC] Fire event plcState : READY > COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.583 [pool-11-thread-1] WARN  com.plc.state.AbstractPLCState - [PLC] Ignored event in state [PLCReadyState] : doorStatusChangedToClose
+2026-01-06 12:08:27.583 [pool-11-thread-1] INFO  com.fsm.AbstractFSMContext - [PLC] PLC fire event COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.583 [pool-11-thread-1] DEBUG com.fsm.AbstractFSMContext - [PLC] Fire event plcState : COMPONENT_STATUS_CHANGED > COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.583 [pool-11-thread-1] WARN  com.plc.state.AbstractPLCState - [PLC] Tube status changed to ON. Starting warmup...
+2026-01-06 12:08:27.583 [pool-11-thread-1] INFO  com.fsm.AbstractFSMContext - [PLC] PLC fire event COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.584 [pool-11-thread-1] DEBUG com.fsm.AbstractFSMContext - [PLC] Fire event plcState : COMPONENT_STATUS_CHANGED > COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.584 [pool-3-thread-1] DEBUG com.communication.AMQPConnection - [AMQP] Publish plc-status : {"doorState":"closed","tubeState":"laser_tube_on","lockButtonState":"lock_button_pressed"}
+2026-01-06 12:08:27.584 [pool-3-thread-1] DEBUG com.communication.AMQPConnection - [AMQP] Publish plc-status : {"doorState":"closed","tubeState":"laser_tube_on","lockButtonState":"lock_button_pressed"}
+2026-01-06 12:08:27.587 [pool-11-thread-1] DEBUG com.fsm.AbstractFSMContext - [PLC] Should do pre-ionization : 0ms
+2026-01-06 12:08:27.587 [pool-11-thread-1] WARN  com.plc.state.AbstractPLCState - [PLC] Ignored event in state [PLCReadyState] : tubeStatusChangedToReady
+2026-01-06 12:08:27.587 [pool-11-thread-1] INFO  com.fsm.AbstractFSMContext - [PLC] PLC fire event COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.587 [pool-11-thread-1] DEBUG com.fsm.AbstractFSMContext - [PLC] Fire event plcState : COMPONENT_STATUS_CHANGED > COMPONENT_STATUS_CHANGED
+2026-01-06 12:08:27.587 [pool-3-thread-1] DEBUG com.communication.AMQPConnection - [AMQP] Publish plc-status : {"doorState":"closed","tubeState":"laser_tube_on","lockButtonState":"lock_button_pressed"}
+2026-01-06 12:08:29.373 [pool-2-thread-1] INFO  com.startup.MainStartLaserIO - [Memory] Memory usage = 36 Mb / 512 Mb
